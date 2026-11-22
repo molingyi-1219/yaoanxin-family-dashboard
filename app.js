@@ -122,4 +122,57 @@ const deviceStyle = document.createElement('style');
 deviceStyle.textContent = '.device-map{margin-top:20px;padding:30px;display:grid;grid-template-columns:.75fr 1.25fr;gap:24px;align-items:center;background:radial-gradient(circle at 70% 30%,#f9ffff 0,#edf6f6 48%,#dcebed 100%);border:1px solid #c9e1df;border-radius:20px;overflow:hidden}.device-map h2{margin:0;font-size:25px}.device-copy>p:not(.eyebrow){line-height:1.8;color:#61797d}.slot-key{display:flex;gap:15px;font-size:12px;color:#5a7275}.slot-key i,.slot-key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#10d8e1;box-shadow:0 0 11px #10d8e1}.slot-key b{background:#d7a37c;box-shadow:none}.device-stage{height:330px;position:relative;isolation:isolate}.teapot{position:absolute;width:136px;height:120px;top:34px;left:50%;transform:translateX(-50%);background:linear-gradient(115deg,#fff,#e5e7ea 62%,#fafafa);border:4px solid #d7c9c2;border-bottom-color:#c6b0a4;border-radius:42% 42% 34% 34%;z-index:4;box-shadow:inset 12px 5px 18px #fff8,8px 12px 22px #7a858544}.teapot-handle{position:absolute;width:96px;height:106px;top:-1px;left:calc(50% - 48px);border:13px solid #c99c7c;border-bottom:0;border-radius:50px 50px 0 0;z-index:3;box-shadow:inset 4px 0 #ecd0bb}.lid{position:absolute;top:-13px;left:39px;width:52px;height:18px;border-radius:50%;background:#f9f7f5;border:3px solid #d6c8c2}.lid:before{content:"";position:absolute;top:-12px;left:17px;width:14px;height:14px;border-radius:50%;background:#f8f4f1;border:3px solid #d6c8c2}.spout{position:absolute;left:-41px;top:50px;width:48px;height:42px;border:4px solid #d7c9c2;border-right:0;border-radius:40px 0 0 40px;transform:skewY(-20deg);background:#eff1f2}.teapot-shine{position:absolute;left:19px;top:30px;width:18px;height:65px;border-radius:50%;background:#fff8}.dispenser{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:310px;height:185px;border-radius:58% 58% 25% 25%;background:linear-gradient(140deg,#fff,#e7eaed 66%,#cfd7d9);border:5px solid #d3c7c2;box-shadow:0 16px 26px #557b7a35;z-index:2}.dispenser:before{content:"";position:absolute;top:16px;left:40px;right:40px;height:55px;border-radius:50%;background:radial-gradient(circle,#2b3842 0 30%,#151d25 33% 55%,#4c545b 57% 59%,#252c32 61%);border:3px solid #bfc0c3}.control{position:absolute;top:33px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}.control span{width:25px;height:23px;display:grid;place-items:center;border-radius:7px;background:#f7f9f9;color:#426166;font-size:11px;border:1px solid #c3d3d2}.control em{font-style:normal;color:#12dce6;text-shadow:0 0 10px #12dce6}.drawer-slot{position:absolute;top:91px;width:73px;height:57px;border-radius:10px;background:linear-gradient(145deg,#fefefe,#dce4e6);border:2px solid #c8d4d6;display:grid;place-content:center;text-align:center;color:#557076;transition:.2s;z-index:5;cursor:pointer}.drawer-slot strong{font-size:15px}.drawer-slot small{font-size:9px}.drawer-slot[data-slot="A1"]{left:36px}.drawer-slot[data-slot="B1"]{right:36px}.drawer-slot[data-slot="A2"]{left:70px;top:139px}.drawer-slot[data-slot="B2"]{right:70px;top:139px}.side-slot{left:-29px;top:118px;transform:rotate(-13deg)}.side-slot.right{left:auto;right:-29px;transform:rotate(13deg)}.drawer-slot.active-slot{background:linear-gradient(145deg,#f7ffff,#b8fbfa);border-color:#04cbd5;color:#037f8a;box-shadow:0 0 0 4px #aefeff77,0 0 24px #0ce8ef;transform:translateY(-4px) scale(1.05)}.side-slot.active-slot{transform:rotate(-13deg) translateY(-4px) scale(1.05)}.side-slot.right.active-slot{transform:rotate(13deg) translateY(-4px) scale(1.05)}.front-light{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#0de2ea;box-shadow:0 0 16px #0de2ea;z-index:6}.device-caption{position:absolute;bottom:-26px;width:100%;text-align:center;color:#326a70;font-size:13px;font-weight:700}@media(max-width:760px){.device-map{grid-template-columns:1fr;padding:20px 16px}.device-stage{height:305px;transform:scale(.92);transform-origin:top center;margin-bottom:-20px}.slot-key{flex-wrap:wrap}}';
 document.head.appendChild(deviceStyle); addDeviceMap(); setTimeout(() => { const pending = box().medicines.find(m => m.status !== 'complete'); if (pending) highlightSlot(pending.slot); }, 100);
 
+/* Product concept visual: real drawer positions highlight with medication selection */
+function addDeviceMap() {
+  document.getElementById('deviceMap')?.remove();
+  const section = document.createElement('section');
+  section.className = 'photo-device-map';
+  section.id = 'deviceMap';
+  section.innerHTML = `
+    <div class="device-copy">
+      <p class="eyebrow">SMART DISPENSER · LIVE MAP</p>
+      <h2>智能茶壶药盒</h2>
+      <p>这是药盒的产品概念主视觉。点击用药安排或库存中的药品，右侧展开抽屉中对应的药格会亮起；也可以直接点亮药格查看其中药品。</p>
+      <div class="photo-slot-key"><span><i></i> 当前定位药格</span><span><b></b> 药品存放位置</span></div>
+    </div>
+    <div class="photo-stage" aria-label="智能茶壶药盒实物概念图">
+      <img src="assets/teapot-medbox-concept.jpg" alt="茶壶造型的智能药盒，底座右侧打开分格抽屉" />
+      <div class="glow-slot slot-a1" data-slot="A1"><span>A1</span></div>
+      <div class="glow-slot slot-b1" data-slot="B1"><span>B1</span></div>
+      <div class="glow-slot slot-a2" data-slot="A2"><span>A2</span></div>
+      <div class="glow-slot slot-b2" data-slot="B2"><span>B2</span></div>
+      <div class="glow-slot slot-c3" data-slot="C3"><span>C3</span></div>
+      <p class="photo-device-caption" id="deviceCaption">选择一种药品，定位对应药格</p>
+    </div>`;
+  document.querySelector('.content-grid').after(section);
+  section.querySelectorAll('.glow-slot').forEach(slot => { slot.onclick = () => highlightSlot(slot.dataset.slot, true); });
+}
+function highlightSlot(slotName, announce = false) {
+  const map = document.getElementById('deviceMap');
+  if (!map) return;
+  map.querySelectorAll('.glow-slot').forEach(slot => slot.classList.toggle('active-slot', slot.dataset.slot === slotName));
+  const match = box().medicines.find(medicine => medicine.slot === slotName);
+  const caption = map.querySelector('#deviceCaption');
+  if (caption) caption.textContent = match ? `已定位 ${slotName} 格：${match.name}` : `已定位 ${slotName} 格，当前未放置药品`;
+  if (announce) toastMsg(match ? `已定位 ${match.name} 的 ${slotName} 格。` : `已定位 ${slotName} 格。`);
+}
+const photoDeviceStyle = document.createElement('style');
+photoDeviceStyle.textContent = `
+.photo-device-map{margin-top:20px;padding:30px;display:grid;grid-template-columns:.72fr 1.28fr;gap:28px;align-items:center;background:linear-gradient(130deg,#f7fbfd 0%,#edf5f8 48%,#dcecf0 100%);border:1px solid #c8e0e4;border-radius:22px;overflow:hidden}
+.photo-device-map h2{margin:0;font-size:26px;letter-spacing:.02em;color:#193a50}.device-copy>p:not(.eyebrow){line-height:1.8;color:#607880}
+.photo-slot-key{display:flex;gap:17px;flex-wrap:wrap;margin-top:17px;font-size:12px;color:#547078}.photo-slot-key i,.photo-slot-key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#08d9e6;box-shadow:0 0 12px #08d9e6}.photo-slot-key b{background:#c99572;box-shadow:none}
+.photo-stage{position:relative;max-width:610px;width:100%;margin:auto;border-radius:19px;overflow:hidden;background:#e6edf1;box-shadow:0 18px 34px #35526135;aspect-ratio:830/860}.photo-stage img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.02)}.photo-stage:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #fff9;border-radius:19px;box-shadow:inset 0 0 0 1px #163d5740}
+.glow-slot{position:absolute;border:1.5px solid transparent;border-radius:9px;cursor:pointer;transition:all .23s ease;z-index:2;background:#22e7f000;display:grid;place-items:center}.glow-slot span{opacity:0;transition:opacity .18s;padding:3px 5px;border-radius:5px;background:#073c4bd9;color:#eaffff;font-size:11px;font-weight:800;letter-spacing:.04em}.glow-slot:hover{background:#44f8fa2b;border-color:#67faff;box-shadow:0 0 15px #0de7ef}.glow-slot:hover span,.glow-slot.active-slot span{opacity:1}
+.slot-a1{left:65.3%;top:65.2%;width:9.7%;height:7.3%;transform:skewY(-11deg)}.slot-b1{left:75.4%;top:67.8%;width:9.2%;height:7.2%;transform:skewY(12deg)}.slot-a2{left:62.4%;top:73.1%;width:10.7%;height:7.8%;transform:skewY(-13deg)}.slot-b2{left:73.7%;top:75.6%;width:10.5%;height:7.6%;transform:skewY(12deg)}.slot-c3{left:67.2%;top:81.4%;width:11.1%;height:7.2%;transform:skewY(-3deg)}
+.glow-slot.active-slot{background:linear-gradient(135deg,#69ffff65,#00afc560);border-color:#d7ffff;box-shadow:0 0 0 3px #64fbff75,0 0 23px 6px #16eff5b5;animation:slotGlow 1.15s ease-in-out infinite alternate}@keyframes slotGlow{from{filter:brightness(1)}to{filter:brightness(1.18);box-shadow:0 0 0 4px #a4ffff9e,0 0 31px 9px #0cebf4df}}
+.photo-device-caption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;margin:0;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;padding:7px 12px;border-radius:999px;background:#0a3449df;color:#eeffff;font-size:12px;font-weight:700;box-shadow:0 3px 13px #092a3f66}
+@media(max-width:760px){.photo-device-map{grid-template-columns:1fr;padding:20px 16px;gap:18px}.photo-stage{max-width:520px}.photo-device-map h2{font-size:23px}}
+`;
+document.head.appendChild(photoDeviceStyle);
+addDeviceMap();
+setTimeout(() => {
+  const pending = box().medicines.find(medicine => medicine.status !== 'complete');
+  if (pending) highlightSlot(pending.slot);
+}, 100);
+
 
