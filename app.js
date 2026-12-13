@@ -97,20 +97,6 @@ initMultiDoseEditor(); render(); save();
 
 
 
-// Expose current demo data to the 3D product module and keep it in sync with the dashboard.
-window.yaoanxinGetActiveBox = () => box();
-const originalRenderFor3D = render;
-render = function () {
-  originalRenderFor3D();
-  window.dispatchEvent(new CustomEvent('yao:box-render'));
-};
-document.addEventListener('click', event => {
-  const inventory = event.target.closest('.inventory-row');
-  const schedule = event.target.closest('.medicine-row');
-  const slot = inventory?.querySelector('.slot')?.textContent.trim()
-    || schedule?.querySelector('.medicine-detail')?.textContent.match(/([A-Z]\\d+)\\s*格/)?.[1];
-  if (slot) window.dispatchEvent(new CustomEvent('yao:highlight-slot', { detail: { slot } }));
-});
 /* Family voice reminder: recording is stored separately as a Blob in IndexedDB. */
 const voiceStoreName = 'yaoanxinVoiceStore';
 let activeRecorder = null, activeStream = null, recordingChunks = [], recordingStartedAt = 0, recordingForBoxId = null;
