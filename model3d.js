@@ -208,7 +208,7 @@
       ];
       for (const spec of drawerSpecs) {
         const root = new THREE.Group();
-        root.position.set(spec.x, 0.79, 0.55);
+        root.position.set(spec.x, 0.79, 0.82);
         root.userData.drawerId = spec.id;
         model.add(root);
         const trayBase = rounded(root, 1.34, 0.11, 1.12, 0.045, mat.tray, 0, -0.31, 0.02);
@@ -230,7 +230,7 @@
           pill.rotation.y = (i % 2 ? 0.22 : -0.18);
         }
         root.traverse(child => { if (child.isMesh) child.userData.drawerId = spec.id; });
-        drawers[spec.id] = { root, front, frontMaterial, baseZ: 0.55, targetZ: 0, slots: spec.slots };
+        drawers[spec.id] = { root, front, frontMaterial, baseZ: 0.82, targetZ: 0, slots: spec.slots };
       }
 
       // Teapot base, ceramic vessel, spout, wooden arch handle and lid.
@@ -285,7 +285,7 @@
           return;
         }
         const meds = medicinesFor(selected);
-        contents.append(make('strong', selected + ' 药仓 · ' + (drawers[selected].root.position.z > 1 ? '已拉开' : '已定位')));
+        contents.append(make('strong', selected + ' 药仓 · ' + (drawers[selected].root.position.z > 1.2 ? '已拉开' : '已定位')));
         const list = make('ul', '');
         const slots = [...new Set([...defaults[selected], ...meds.map(m => String(m.slot || '').toUpperCase())])];
         for (const slot of slots) {
@@ -301,7 +301,7 @@
       function setOpen(id) {
         selected = selected === id ? null : id;
         for (const key of Object.keys(drawers)) {
-          drawers[key].targetZ = selected === key ? 1.02 : 0;
+          drawers[key].targetZ = selected === key ? 0.68 : 0;
         }
         section.querySelectorAll('[data-model-drawer]').forEach(button => {
           button.setAttribute('aria-expanded', String(button.dataset.modelDrawer === selected));
@@ -339,7 +339,7 @@
         shellMaterial.depthWrite = !structureMode;
         event.currentTarget.textContent = structureMode ? '返回产品外观' : '查看内部结构';
         event.currentTarget.setAttribute('aria-pressed', String(structureMode));
-        for (const id of Object.keys(drawers)) drawers[id].targetZ = structureMode ? 0.5 : (selected === id ? 1.02 : 0);
+        for (const id of Object.keys(drawers)) drawers[id].targetZ = structureMode ? 0.34 : (selected === id ? 0.68 : 0);
         if (structureMode) {
           selected = null;
           section.querySelectorAll('[data-model-drawer]').forEach(button => button.setAttribute('aria-expanded', 'false'));
